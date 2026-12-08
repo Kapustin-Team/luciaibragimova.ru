@@ -46,6 +46,9 @@ const DEFAULT_STATS = [
     label: 'лет работы с трудными подростками',
     image: '/interrior/img266.jpg',
   },
+  { number: '600+', label: 'методических материалов по работе с детьми группы риска' },
+  { number: '9', label: 'научных статей' },
+  { number: '3', label: 'научно-популярные книги' },
 ]
 
 export default function TrustBlock({ data } = {}) {
@@ -62,7 +65,7 @@ export default function TrustBlock({ data } = {}) {
   const steps = hasSteps
     ? data.steps.slice(0, 4)
     : hasStats
-      ? data.stats.slice(0, 4)
+      ? data.stats
       : DEFAULT_STATS
 
   const trackRef = useRef(null)
