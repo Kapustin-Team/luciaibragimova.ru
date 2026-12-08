@@ -66,8 +66,8 @@ export function courseHref(course) {
 
 // Used when Strapi has no gallery yet (or is unavailable).
 export const DEFAULT_STUDIO_GALLERY = {
-  title: 'Внутри студии',
-  subtitle: 'Пространство, где спокойно говорить о важном',
+  title: 'Уютное и безопасное пространство, где можно спокойно говорить о важном и сокровенном',
+  subtitle: '',
   items: [
     { src: '/studio/studio-reception.jpg', caption: 'Ресепшен' },
     { src: '/studio/studio-consultation-room.jpg', caption: 'Кабинет для индивидуальных консультаций' },
