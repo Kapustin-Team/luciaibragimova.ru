@@ -1,5 +1,5 @@
 'use client'
-import { useRef } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import Image from 'next/image'
 import { motion, useInView } from 'framer-motion'
 import CharReveal from '@/components/atoms/CharReveal'
@@ -25,18 +25,47 @@ const cardVariants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' } },
 }
 
-export default function Team({ data, team: teamMembers } = {}) {
+// Group members by «Разделы команды». Sections without members are skipped; members
+// without a section join the first section so nobody disappears from the site.
+function groupBySection(members, sections) {
+  if (!Array.isArray(sections) || sections.length === 0) return []
+  const byId = new Map(members.map((m) => [m.documentId, m]))
+  const used = new Set()
+  const groups = sections
+    .map((section) => {
+      const items = (section.members || [])
+        .map((ref) => byId.get(ref.documentId))
+        .filter(Boolean)
+        .sort((a, b) => members.indexOf(a) - members.indexOf(b))
+      items.forEach((m) => used.add(m.documentId))
+      return { key: section.documentId || section.id || section.title, title: section.title, items }
+    })
+    .filter((g) => g.title)
+  if (!groups.some((g) => g.items.length > 0)) return []
+  const rest = members.filter((m) => !used.has(m.documentId))
+  const target = groups.find((g) => g.items.length > 0)
+  target.items = [...target.items, ...rest].sort((a, b) => members.indexOf(a) - members.indexOf(b))
+  return groups.filter((g) => g.items.length > 0)
+}
+
+export default function Team({ data, team: teamMembers, teamSections } = {}) {
   const title = data?.title || 'Наша команда'
   const subtitle = data?.subtitle || 'Специалисты, которым доверяют'
 
   const members = (teamMembers || []).map(m => ({
     id: m.id || m.documentId,
+    documentId: m.documentId,
     name: m.name,
     role: m.role,
     bio: m.bio,
     specialization: m.specialization,
     photo: mediaUrl(m.photo),
   }))
+
+  const groups = useMemo(() => groupBySection(members, teamSections), [teamMembers, teamSections]) // eslint-disable-line react-hooks/exhaustive-deps
+  const [activeKey, setActiveKey] = useState(null)
+  const activeGroup = groups.find((g) => g.key === activeKey) || groups[0]
+  const visibleMembers = activeGroup ? activeGroup.items : members
 
   const trackRef = useRef(null)
   const trackInView = useInView(trackRef, { once: true, amount: 0.1 })
@@ -51,6 +80,26 @@ export default function Team({ data, team: teamMembers } = {}) {
           <p className={s.subtitle}>{subtitle}</p>
         </div>
 
+        {groups.length > 0 && (
+          <div className={s.tabs} role="tablist" aria-label="Разделы команды">
+            {groups.map((group) => (
+              <button
+                key={group.key}
+                type="button"
+                role="tab"
+                aria-selected={group === activeGroup}
+                className={`${s.tab} ${group === activeGroup ? s.tabActive : ''}`}
+                onClick={() => {
+                  setActiveKey(group.key)
+                  trackRef.current?.scrollTo({ left: 0, behavior: 'smooth' })
+                }}
+              >
+                {group.title}
+              </button>
+            ))}
+          </div>
+        )}
+
         <motion.div
           ref={trackRef}
           className={s.track}
@@ -58,7 +107,7 @@ export default function Team({ data, team: teamMembers } = {}) {
           initial="hidden"
           animate={trackInView ? 'visible' : 'hidden'}
         >
-          {members.map((member, i) => (
+          {visibleMembers.map((member, i) => (
             <motion.div
               className={s.card}
               key={member.id || i}

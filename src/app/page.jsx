@@ -1,10 +1,10 @@
-import { getHomepage, getDirections, getCourses, getFaqs, getReviews, getTeamMembers, getConsultationTypes, getStudioGallery } from '@/lib/strapi'
+import { getHomepage, getDirections, getCourses, getFaqs, getReviews, getTeamMembers, getConsultationTypes, getStudioGallery, getTeamSections } from '@/lib/strapi'
 import ClientHome from './ClientHome'
 
 export const dynamic = 'force-dynamic'
 
 export default async function Home() {
-  const [homepage, directions, courses, faqs, reviews, team, consultationTypes, studioGallery] = await Promise.all([
+  const [homepage, directions, courses, faqs, reviews, team, consultationTypes, studioGallery, teamSections] = await Promise.all([
     getHomepage(),
     getDirections(),
     getCourses(),
@@ -13,6 +13,7 @@ export default async function Home() {
     getTeamMembers(),
     getConsultationTypes(),
     getStudioGallery(),
+    getTeamSections(),
   ])
 
   return (
@@ -25,6 +26,7 @@ export default async function Home() {
       team={team || []}
       consultationTypes={consultationTypes || []}
       studioGallery={studioGallery}
+      teamSections={teamSections}
     />
   )
 }

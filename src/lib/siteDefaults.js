@@ -21,7 +21,7 @@ export const DEFAULT_SITE_SETTINGS = {
   maxUrl: 'https://max.me/ibragimovapsy',
   vkUrl: 'https://vk.ru/studia_lucii',
   youtubeUrl: '',
-  phone: '',
+  phone: '8 800 550 81 17',
   legalName: 'ИП Ибрагимова Люция Равилевна',
   inn: '166007578586',
   ogrn: '325169000050755',
@@ -76,4 +76,12 @@ export const DEFAULT_STUDIO_GALLERY = {
     { src: '/studio/studio-classroom.jpg', caption: 'Учебный класс' },
     { src: '/studio/studio-kitchen.jpg', caption: 'Кухня, зона отдыха' },
   ],
+}
+
+// Strapi stores an empty string when the field is cleared, which would override the
+// default in mergeSettings — so always resolve the phone through this helper.
+export const DEFAULT_PHONE = '8 800 550 81 17'
+export function resolvePhone(settings) {
+  const display = (settings?.phone || '').trim() || DEFAULT_PHONE
+  return { display, href: `tel:${display.replace(/[^\d+]/g, '')}` }
 }

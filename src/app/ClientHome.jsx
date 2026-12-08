@@ -62,7 +62,7 @@ const BLOCK_MAP = {
   'blocks.team-section': Team,
 }
 
-export default function ClientHome({ homepage, directions, courses, faqs, reviews, team, consultationTypes, studioGallery }) {
+export default function ClientHome({ homepage, directions, courses, faqs, reviews, team, consultationTypes, studioGallery, teamSections }) {
   const settings = useSiteSettings()
   const isBlockEnabled = (type) => {
     const setting = BLOCK_VISIBILITY_SETTING[type]
@@ -76,6 +76,7 @@ export default function ClientHome({ homepage, directions, courses, faqs, review
   const [teamState, setTeamState] = useState(team || [])
   const [consultationTypesState, setConsultationTypesState] = useState(consultationTypes || [])
   const [studioGalleryState, setStudioGalleryState] = useState(studioGallery || null)
+  const [teamSectionsState, setTeamSectionsState] = useState(teamSections || null)
 
   useEffect(() => {
     let cancelled = false
@@ -101,6 +102,10 @@ export default function ClientHome({ homepage, directions, courses, faqs, review
         if (Array.isArray(reviewsData)) setReviewsState(reviewsData)
         if (Array.isArray(teamData)) setTeamState(teamData)
         if (Array.isArray(consultationTypesData)) setConsultationTypesState(consultationTypesData)
+        if (!teamSections) {
+          const sectionsData = await fetchPublic('team-sections?populate[members][fields][0]=documentId&sort=order:asc').catch(() => null)
+          if (!cancelled && Array.isArray(sectionsData)) setTeamSectionsState(sectionsData)
+        }
         if (!studioGallery) {
           const galleryData = await fetchPublic('studio-gallery?populate[items][populate]=image').catch(() => null)
           if (!cancelled && galleryData) setStudioGalleryState(galleryData)
@@ -121,6 +126,7 @@ export default function ClientHome({ homepage, directions, courses, faqs, review
     faqs: faqsState,
     reviews: reviewsState,
     team: teamState,
+    teamSections: teamSectionsState,
     consultationTypes: consultationTypesState,
   }
 
@@ -184,7 +190,7 @@ export default function ClientHome({ homepage, directions, courses, faqs, review
         <Cta />
         <Faq faqs={faqsState} />
         <Consultations consultationTypes={consultationTypesState} />
-        <Team team={teamState} />
+        <Team team={teamState} teamSections={teamSectionsState} />
         {isBlockEnabled('blocks.contact-section') && <ContactBlock />}
       </main>
       <Footer directions={directionsState} courses={coursesState} />
