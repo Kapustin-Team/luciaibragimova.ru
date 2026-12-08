@@ -4,13 +4,46 @@
   @media (max-width: 768px)
     padding: 96px 24px
 
+// --- Section heading (same scale as the other blocks) ---
+.head
+  max-width: var(--container)
+  margin: 0 auto 72px
+  @media (max-width: 768px)
+    margin-bottom: 40px
+
+.label
+  font-family: var(--font-sans)
+  font-size: 15px
+  font-weight: 500
+  color: var(--text-dark)
+  margin-bottom: 24px
+
+.heading
+  font-family: var(--font-heading)
+  font-style: italic
+  font-weight: 400
+  font-size: clamp(32px, 4vw, 48px)
+  color: var(--text-dark)
+  letter-spacing: -1px
+  line-height: 1.1
+  max-width: 980px
+
+.subtitle
+  font-family: var(--font-heading)
+  font-style: italic
+  font-weight: 400
+  font-size: clamp(20px, 2vw, 26px)
+  color: var(--text-muted)
+  line-height: 1.3
+  margin-top: 16px
+
 .inner
   max-width: var(--container)
   margin: 0 auto
   display: grid
   grid-template-columns: 1fr 1fr
-  gap: 100px
-  align-items: center
+  gap: 80px
+  align-items: start
   @media (max-width: 900px)
     grid-template-columns: 1fr
     gap: 48px
@@ -19,6 +52,11 @@
   border-radius: var(--radius-card)
   overflow: clip
   aspect-ratio: 1 / 1
+  // Long text on the right: keep the photo in view while reading
+  position: sticky
+  top: 120px
+  @media (max-width: 900px)
+    position: static
 
 
 .placeholder
@@ -52,22 +90,35 @@
   margin-bottom: 24px
 
 .desc
-  font-size: 18px
+  font-size: 17px
   color: var(--text-muted)
-  line-height: 1.7
-  margin-bottom: 36px
+  line-height: 1.65
+  margin-bottom: 16px
+  @media (max-width: 768px)
+    font-size: 16px
+
+// Paragraph that introduces a list ("…таким направлениям, как:")
+.lead
+  color: var(--text-dark)
+  font-weight: 600
+  margin-top: 16px
+
+.listTitle
+  margin-top: 32px
 
 .list
   list-style: none
   display: flex
   flex-direction: column
-  gap: 16px
+  gap: 14px
+  margin-bottom: 16px
 
 .listItem
   display: flex
-  align-items: center
-  gap: 16px
+  align-items: flex-start
+  gap: 14px
   font-size: 16px
+  line-height: 1.4
   color: var(--text-dark)
   svg
     flex-shrink: 0
