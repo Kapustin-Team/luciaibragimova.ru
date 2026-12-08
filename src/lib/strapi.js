@@ -98,6 +98,15 @@ export async function getReviews() {
   })
 }
 
+// «Разделы команды» with their members' ids. Returns null until the Strapi type exists:
+// the team block then falls back to one ungrouped carousel.
+export async function getTeamSections() {
+  return fetchStrapi('/team-sections', {
+    'populate[members][fields][0]': 'documentId',
+    'sort': 'order:asc',
+  })
+}
+
 export async function getTeamMembers() {
   return fetchStrapi('/team-members', {
     'populate[0]': 'photo',

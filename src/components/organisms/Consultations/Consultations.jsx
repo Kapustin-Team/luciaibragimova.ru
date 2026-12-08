@@ -6,6 +6,7 @@ import CharReveal from '@/components/atoms/CharReveal'
 import SectionReveal from '@/components/atoms/SectionReveal'
 import s from './Consultations.module.sass'
 import { useSiteSettings } from '@/components/SiteSettings/SiteSettings'
+import { resolvePhone } from '@/lib/siteDefaults'
 
 const ICON_MAP = {
   video: <FaVideo size={24} />,
@@ -103,6 +104,7 @@ function StackCard({ item, index, total, scrollYProgress }) {
 
 export default function Consultations({ data, consultationTypes } = {}) {
   const settings = useSiteSettings()
+  const phone = resolvePhone(settings)
   const title = data?.title || 'Консультации'
   const subtitle = data?.subtitle || 'Индивидуальный подход к вашей ситуации'
 
@@ -149,6 +151,9 @@ export default function Consultations({ data, consultationTypes } = {}) {
             </div>
           </div>
         </div>
+      </div>
+      <div className={s.contactCta}>
+        <a href={phone.href} className={s.btn}>Связаться с нами</a>
       </div>
     </SectionReveal>
   )

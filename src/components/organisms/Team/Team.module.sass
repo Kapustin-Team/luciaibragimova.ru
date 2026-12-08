@@ -30,6 +30,47 @@
   font-weight: 500
   margin-top: 4px
 
+// --- Section tabs («Наши психологи» / …) ---
+.tabs
+  display: flex
+  flex-wrap: wrap
+  gap: 10px
+  margin: -12px 0 32px
+  @media (max-width: 600px)
+    flex-wrap: nowrap
+    overflow-x: auto
+    margin: -8px -24px 24px
+    padding: 0 24px
+    scrollbar-width: none
+    &::-webkit-scrollbar
+      display: none
+
+.tab
+  flex-shrink: 0
+  padding: 8px 20px
+  border-radius: 100px
+  border: 1.5px solid rgba(255, 255, 255, 0.25)
+  background: transparent
+  color: rgba(255, 255, 255, 0.75)
+  font: inherit
+  font-size: 13px
+  font-weight: 600
+  cursor: pointer
+  transition: var(--transition-base)
+  &:hover
+    border-color: rgba(255, 255, 255, 0.6)
+    color: var(--text-white)
+  &:focus-visible
+    outline: 2px solid var(--text-white)
+    outline-offset: 2px
+
+.tabActive
+  background: var(--text-white)
+  border-color: var(--text-white)
+  color: #25140C
+  &:hover
+    color: #25140C
+
 // --- CSS grid track ---
 .track
   display: grid

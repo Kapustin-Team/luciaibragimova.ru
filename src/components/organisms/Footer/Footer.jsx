@@ -7,7 +7,7 @@ import {
   legalDocumentHref,
   legalDocumentLabel,
 } from '@/components/SiteSettings/SiteSettings'
-import { courseHref } from '@/lib/siteDefaults'
+import { courseHref, resolvePhone } from '@/lib/siteDefaults'
 
 const MaxIcon = ({ size = 20 }) => (
   <svg width={size} height={size} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -50,6 +50,7 @@ const aboutLinks = [
 
 export default function Footer({ directions, courses }) {
   const settings = useSiteSettings()
+  const phone = resolvePhone(settings)
   const legalDocuments = useLegalDocuments()
 
   const footerLegalLinks = [...legalDocuments]
@@ -138,6 +139,7 @@ export default function Footer({ directions, courses }) {
               {settings.showFooterSubscribe && (
                 <a href="#" className={s.signUpBtn}>Подписаться</a>
               )}
+              <a href={phone.href} className={s.phone}>{phone.display}</a>
               <div className={s.socials}>
                 {socialLinks.map(({ url, label, Icon }) => (
                   <a key={label} href={url} target="_blank" rel="noopener noreferrer" className={s.socialIcon} aria-label={label}><Icon size={20} /></a>
